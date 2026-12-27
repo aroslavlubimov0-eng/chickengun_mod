@@ -32,3 +32,7 @@ Supported asset extensions are JSON, PNG, JPG/JPEG, WEBP, OGG, WAV, MP3, OBJ, MT
 This first version stores imported packs in the app's private storage and can detect/open the installed Chicken Gun app (package `com.chaloapps.roosterrudy`). It does **not** patch the game, replace its APK, or inject assets. No official Chicken Gun modding API or documented offline asset-loader format has been established in this project, so importing a pack must not be presented as an in-game item installation.
 
 Everything is processed locally on the device.
+
+## CI
+
+Pushing to `main` runs `.github/workflows/build-apk.yml`. The generated debug APK is uploaded as the `chicken-mod-lab-debug-apk` Actions artifact.
