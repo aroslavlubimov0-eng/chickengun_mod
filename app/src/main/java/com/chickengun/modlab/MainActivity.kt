@@ -510,7 +510,7 @@ private fun inspectArchive(file: File, fallbackName: String): ModPack {
                 }
 
                 val extension = normalizedPath.substringAfterLast('.', "").lowercase()
-                val allowed = setOf("json", "png", "jpg", "jpeg", "webp", "ogg", "wav", "mp3", "obj", "mtl", "glb", "gltf")
+                val allowed = setOf("json", "md", "txt", "png", "jpg", "jpeg", "webp", "ogg", "wav", "mp3", "obj", "mtl", "glb", "gltf")
                 if (extension !in allowed) {
                     throw IllegalArgumentException("Неподдерживаемый тип файла: .$extension")
                 }
