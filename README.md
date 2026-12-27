@@ -25,7 +25,7 @@ Choose a ZIP archive renamed to `.cgmod`, or a normal `.zip` file. The archive m
 }
 ```
 
-Supported asset extensions are JSON, PNG, JPG/JPEG, WEBP, OGG, WAV, MP3, OBJ, MTL, GLB and GLTF. The app validates paths and size limits and does not execute archive contents.
+Supported asset extensions are JSON, MD, TXT, PNG, JPG/JPEG, WEBP, OGG, WAV, MP3, OBJ, MTL, GLB, GLTF and FBX. The app validates paths and size limits and does not execute archive contents.
 
 ## Important limitation
 
