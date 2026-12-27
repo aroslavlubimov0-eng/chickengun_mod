@@ -490,7 +490,7 @@ private fun inspectArchive(file: File, fallbackName: String): ModPack {
                 throw IllegalArgumentException("В архиве слишком много файлов. Лимит — 300.")
             }
 
-            val normalizedPath = entry.name.replace('\\\\', '/')
+            val normalizedPath = entry.name.replace(92.toChar(), '/')
             if (normalizedPath.startsWith("/") || normalizedPath.split('/').any { it == ".." }) {
                 throw IllegalArgumentException("В архиве обнаружен небезопасный путь к файлу.")
             }
