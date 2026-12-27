@@ -107,7 +107,8 @@ private data class ModPack(
     val fileName: String,
     val fileSize: Long,
     val fileCount: Int,
-    val storedPath: String
+    val storedPath: String,
+    val items: List<String>
 )
 
 @Composable
@@ -369,7 +370,14 @@ private fun ChickenModScreen() {
             title = { Text(pack.name, color = TextMain, fontWeight = FontWeight.Black) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(9.dp)) {
-                    Text("Предмет: ${pack.itemName}", color = Neon, fontWeight = FontWeight.Bold)
+                    Text("Предметы пака · ${pack.items.size}", color = Neon, fontWeight = FontWeight.Bold)
+                    if (pack.items.isNotEmpty()) {
+                        pack.items.forEachIndexed { index, item ->
+                            Text("${index + 1}. $item", color = TextMain, fontSize = 13.sp)
+                        }
+                    } else {
+                        Text("Предмет: ${pack.itemName}", color = Neon, fontWeight = FontWeight.Bold)
+                    }
                     Text(pack.description.ifBlank { "Описание не указано в manifest.json." }, color = TextMain)
                     Text("Версия: ${pack.version}", color = Muted, fontSize = 12.sp)
                     Text("Файлов в архиве: ${pack.fileCount}", color = Muted, fontSize = 12.sp)
@@ -537,6 +545,13 @@ private fun inspectArchive(file: File, fallbackName: String): ModPack {
         val itemName = cleanLabel(manifest.optString("itemName", name), name)
         val version = cleanLabel(manifest.optString("version", "1.0"), "1.0")
         val description = cleanLabel(manifest.optString("description", ""), "")
+        val items = manifest.optJSONArray("items")?.let { array ->
+            (0 until array.length()).mapNotNull { index ->
+                val item = array.optJSONObject(index) ?: return@mapNotNull null
+                val label = item.optString("name").trim()
+                label.takeIf { it.isNotBlank() }?.let { cleanLabel(it, "") }
+            }
+        }.orEmpty()
 
         return ModPack(
             name = name,
@@ -546,7 +561,8 @@ private fun inspectArchive(file: File, fallbackName: String): ModPack {
             fileName = file.name,
             fileSize = file.length(),
             fileCount = count,
-            storedPath = file.absolutePath
+            storedPath = file.absolutePath,
+            items = items
         )
     }
 }
